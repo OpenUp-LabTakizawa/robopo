@@ -1,11 +1,7 @@
 // Live spectator data structures shared between API, SSE, and client.
 
 export type SpectatorTheme =
-  | "esports"
-  | "cyberpunk"
-  | "hero"
-  | "arcade"
-  | "stadium"
+  "esports" | "cyberpunk" | "hero" | "arcade" | "stadium"
 
 export const SPECTATOR_THEMES: SpectatorTheme[] = [
   "esports",
