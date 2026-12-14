@@ -18,18 +18,7 @@ export type FieldState = PanelValue[][]
 // Mission types: u:up r:right d:down l:left
 // mf:move_forward mb:move_backward tr:turn_right tl:turn_left
 export type MissionValue =
-  | "u"
-  | "r"
-  | "d"
-  | "l"
-  | "mf"
-  | "mb"
-  | "tr"
-  | "tl"
-  | "ps"
-  | ""
-  | number
-  | null
+  "u" | "r" | "d" | "l" | "mf" | "mb" | "tr" | "tl" | "ps" | "" | number | null
 export const MissionString: {
   [key in Exclude<MissionValue, null>]: string | null
 } = {
