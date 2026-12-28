@@ -1,5 +1,10 @@
 import type { NextRequest } from "next/server"
-import { deserializeField, isGoal, isStart } from "@/lib/course/field"
+import {
+  deserializeField,
+  findIsolatedPanels,
+  isGoal,
+  isStart,
+} from "@/lib/course/field"
 import { deserializeMission } from "@/lib/course/mission"
 import { checkValidity } from "@/lib/course/validation"
 import { createCourse } from "@/lib/db/queries/insert"
@@ -44,7 +49,9 @@ export async function POST(req: NextRequest) {
   const parsedField = field ? deserializeField(field) : null
   const parsedMission = mission ? deserializeMission(mission) : null
   const computedFieldValid = parsedField
-    ? isStart(parsedField) && isGoal(parsedField)
+    ? isStart(parsedField) &&
+      isGoal(parsedField) &&
+      findIsolatedPanels(parsedField).size === 0
     : false
   const computedMissionValid =
     parsedField && parsedMission
