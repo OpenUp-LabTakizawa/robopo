@@ -159,8 +159,9 @@ export function CourseDetailTable({
         u.retryResult = value
       }
     }
+    const updateEntries = Array.from(updates)
     const results = await Promise.allSettled(
-      Array.from(updates, ([id, data]) =>
+      updateEntries.map(([id, data]) =>
         fetch("/api/challenge", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -176,9 +177,9 @@ export function CourseDetailTable({
 
     // Keep failed edits in state so the user can retry
     const failedIds = new Set(
-      results
-        .filter((r) => r.status === "rejected")
-        .map((_, i) => Array.from(updates.keys())[i]),
+      results.flatMap((result, index) =>
+        result.status === "rejected" ? [updateEntries[index][0]] : [],
+      ),
     )
 
     if (failedIds.size > 0) {
@@ -191,6 +192,9 @@ export function CourseDetailTable({
       }
       setEditValues(next)
       setSaving(false)
+      if (failedIds.size < updateEntries.length) {
+        onDataChange()
+      }
       alert(`${failedIds.size}件の更新に失敗しました。再度お試しください。`)
       return
     }
@@ -246,6 +250,7 @@ export function CourseDetailTable({
                       <button
                         type="button"
                         className="btn btn-circle btn-error btn-xs absolute -top-1 -right-1 opacity-70 hover:opacity-100"
+                        disabled={saving}
                         onClick={() => handleDelete(col.challengeId)}
                         title="この試行を削除"
                       >
@@ -364,6 +369,7 @@ export function CourseDetailTable({
                           min={0}
                           max={99}
                           className="input input-xs w-12 text-center font-mono tabular-nums"
+                          disabled={saving}
                           value={res ?? ""}
                           onChange={(e) =>
                             handleEditChange(col, e.target.value)
@@ -428,6 +434,7 @@ export function CourseDetailTable({
             <button
               type="button"
               className="btn btn-ghost btn-sm rounded-xl"
+              disabled={saving}
               onClick={() => setEditValues(new Map())}
             >
               キャンセル
