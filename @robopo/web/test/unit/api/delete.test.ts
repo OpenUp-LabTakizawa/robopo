@@ -3,7 +3,9 @@ import { afterAll, describe, expect, mock, test } from "bun:test"
 // Mock only delete query functions, preserving all other exports
 const originalModule = await import("@/lib/db/queries/queries")
 
-const mockDeletePlayer = mock(() => Promise.resolve([{ deletedId: 1 }]))
+const mockDeletePlayer = mock((_id: number) =>
+  Promise.resolve([{ deletedId: 1 }]),
+)
 const mockDeleteJudge = mock(() => Promise.resolve([{ deletedId: 1 }]))
 const mockDeleteCourse = mock(() => Promise.resolve([{ deletedId: 1 }]))
 const mockDeleteCompetition = mock(() => Promise.resolve([{ deletedId: 1 }]))
@@ -73,6 +75,43 @@ describe("deleteById", () => {
     expect(body.success).toBe(true)
     expect(mockDeletePlayer).toHaveBeenCalledWith(10)
     expect(mockDeletePlayer).toHaveBeenCalledWith(20)
+  })
+
+  test("rejects invalid id lists before issuing any delete", async () => {
+    for (const body of [
+      null,
+      {},
+      { id: [] },
+      { id: "1" },
+      { id: [1, -2] },
+      { id: [1, 2.5] },
+      { id: 2147483648 },
+    ]) {
+      mockDeletePlayer.mockClear()
+      const afterDelete = mock(async () => ({}))
+      const res = await deleteById(jsonRequest(body), "player", afterDelete)
+      expect(res.status).toBe(400)
+      expect(mockDeletePlayer).not.toHaveBeenCalled()
+      expect(afterDelete).not.toHaveBeenCalled()
+    }
+  })
+
+  test("rejects malformed JSON without a database call", async () => {
+    mockDeletePlayer.mockClear()
+    const req = new Request("http://localhost/api/test", {
+      method: "DELETE",
+      body: "{",
+    })
+    const res = await deleteById(req, "player")
+    expect(res.status).toBe(400)
+    expect(mockDeletePlayer).not.toHaveBeenCalled()
+  })
+
+  test("deduplicates ids before deleting", async () => {
+    mockDeletePlayer.mockClear()
+    const res = await deleteById(jsonRequest({ id: [1, 1, 2] }), "player")
+    expect(res.status).toBe(200)
+    expect(mockDeletePlayer.mock.calls).toEqual([[1], [2]])
   })
 
   test("includes afterDelete result in response", async () => {
