@@ -10,18 +10,23 @@ export async function deleteById(
   mode: string,
   afterDelete?: () => Promise<Record<string, unknown>>,
 ) {
-  const { id } = await req.json()
+  let payload: unknown
+  try {
+    payload = await req.json()
+  } catch {
+    return invalidIds()
+  }
+
+  if (typeof payload !== "object" || payload === null || !("id" in payload)) {
+    return invalidIds()
+  }
+  const ids: unknown[] = Array.isArray(payload.id) ? payload.id : [payload.id]
+  if (ids.length === 0 || !ids.every(isDatabaseId)) {
+    return invalidIds()
+  }
 
   try {
-    if (Array.isArray(id)) {
-      await Promise.all(
-        id.map(async (cid) => {
-          await deleteMode(mode, cid)
-        }),
-      )
-    } else {
-      await deleteMode(mode, id)
-    }
+    await Promise.all([...new Set(ids)].map((id) => deleteMode(mode, id)))
     const extra = afterDelete ? await afterDelete() : {}
     return Response.json(
       { success: true, message: `${mode} deleted successfully.`, ...extra },
@@ -56,4 +61,20 @@ export async function deleteById(
         throw new Error(`Invalid mode: ${mode}`)
     }
   }
+}
+
+function isDatabaseId(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value > 0 &&
+    value <= 2147483647
+  )
+}
+
+function invalidIds(): Response {
+  return Response.json(
+    { success: false, message: "Invalid id or id list." },
+    { status: 400 },
+  )
 }
