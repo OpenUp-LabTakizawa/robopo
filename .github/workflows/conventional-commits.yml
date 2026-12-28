@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   commitlint:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     env:
       FORCE_COLOR: 0
@@ -36,7 +37,6 @@ jobs:
 
       - name: 👀 Validate the pull request title
         id: title
-        if: github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
@@ -72,7 +72,7 @@ jobs:
           fi
 
       - name: 💬 Comment on the pull request
-        if: ${{ !cancelled() && github.event.pull_request.user.login != 'dependabot[bot]' }}
+        if: ${{ !cancelled() }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           COMMITS_OK: ${{ steps.commits.outputs.is_success }}
