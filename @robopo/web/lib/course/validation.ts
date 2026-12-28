@@ -97,6 +97,9 @@ export function checkValidity(
   field: FieldState,
   mission: MissionState,
 ): boolean {
+  if (!findStart(field) || !findGoal(field) || mission[0] === null) {
+    return false
+  }
   const pairs = missionStatePair(mission)
   if (pairs.length === 0) {
     return false
