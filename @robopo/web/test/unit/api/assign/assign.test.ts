@@ -238,3 +238,41 @@ describe("unassignById", () => {
     expect(res.status).toBe(400)
   })
 })
+
+describe("assignment input validation", () => {
+  for (const operation of [assignById, unassignById]) {
+    test(`${operation.name} rejects every invalid list before querying`, async () => {
+      for (const payload of [
+        null,
+        { ids: [], competitionId: 1 },
+        { ids: [1, -2], competitionId: 1 },
+        { ids: [1, 2.5], competitionId: 1 },
+        { ids: ["1"], competitionId: 1 },
+        { ids: [1], competitionId: -1 },
+        { ids: [1], competitionId: "1" },
+        { ids: [1], competitionId: 2147483648 },
+      ]) {
+        const res = await operation(makeRequest(payload), "player")
+        expect(res.status).toBe(400)
+        expect(operations).toHaveLength(0)
+      }
+      const malformed = new Request("http://localhost/api/assign", {
+        method: "POST",
+        body: "{",
+      })
+      expect((await operation(malformed, "player")).status).toBe(400)
+      expect(operations).toHaveLength(0)
+    })
+
+    test(`${operation.name} deduplicates ids before querying`, async () => {
+      mockSelectResult = operation === assignById ? [] : [{ id: 1 }]
+      const res = await operation(
+        makeRequest({ ids: [1, 1, 2], competitionId: 1 }),
+        "player",
+      )
+      expect(res.status).toBe(200)
+      expect(operations.filter((op) => op.type === "select")).toHaveLength(2)
+      expect(operations.filter((op) => op.type !== "select")).toHaveLength(2)
+    })
+  }
+})

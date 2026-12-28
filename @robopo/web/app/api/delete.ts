@@ -1,3 +1,4 @@
+import { isDatabaseId } from "@/app/api/validate"
 import {
   deleteCompetitionById,
   deleteCourseById,
@@ -61,15 +62,6 @@ export async function deleteById(
         throw new Error(`Invalid mode: ${mode}`)
     }
   }
-}
-
-function isDatabaseId(value: unknown): value is number {
-  return (
-    typeof value === "number" &&
-    Number.isInteger(value) &&
-    value > 0 &&
-    value <= 2147483647
-  )
 }
 
 function invalidIds(): Response {

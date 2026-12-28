@@ -1,4 +1,5 @@
 import { and, eq } from "drizzle-orm"
+import { isDatabaseId } from "@/app/api/validate"
 import { db } from "@/lib/db/db"
 import {
   competitionCourse,
@@ -30,7 +31,7 @@ const tableMap = {
 export type AssignMode = keyof typeof tableMap
 
 function isValidMode(mode: string): mode is AssignMode {
-  return mode in tableMap
+  return Object.hasOwn(tableMap, mode)
 }
 
 // Assign items to a competition by their IDs if not already assigned
@@ -40,10 +41,11 @@ export async function assignById(req: Request, mode: AssignMode) {
       return Response.json({ error: "Invalid mode" }, { status: 400 })
     }
 
-    const { ids, competitionId } = await req.json()
-    if (!(competitionId && Array.isArray(ids))) {
+    const input = await parseAssignment(req)
+    if (!input) {
       return Response.json({ error: "Invalid input" }, { status: 400 })
     }
+    const { ids, competitionId } = input
 
     const { table, idCol, compCol, idKey } = tableMap[mode]
 
@@ -77,10 +79,11 @@ export async function unassignById(req: Request, mode: AssignMode) {
       return Response.json({ error: "Invalid mode" }, { status: 400 })
     }
 
-    const { ids, competitionId } = await req.json()
-    if (!(competitionId && Array.isArray(ids))) {
+    const input = await parseAssignment(req)
+    if (!input) {
       return Response.json({ error: "Invalid input" }, { status: 400 })
     }
+    const { ids, competitionId } = input
 
     const { table, idCol, compCol } = tableMap[mode]
 
@@ -107,4 +110,33 @@ export async function unassignById(req: Request, mode: AssignMode) {
       { status: 500 },
     )
   }
+}
+
+async function parseAssignment(
+  req: Request,
+): Promise<{ ids: number[]; competitionId: number } | null> {
+  let input: unknown
+  try {
+    input = await req.json()
+  } catch {
+    return null
+  }
+  if (
+    typeof input !== "object" ||
+    input === null ||
+    !("ids" in input) ||
+    !("competitionId" in input)
+  ) {
+    return null
+  }
+  const { ids, competitionId } = input
+  if (
+    !isDatabaseId(competitionId) ||
+    !Array.isArray(ids) ||
+    ids.length === 0 ||
+    !ids.every(isDatabaseId)
+  ) {
+    return null
+  }
+  return { ids: [...new Set(ids)], competitionId }
 }
