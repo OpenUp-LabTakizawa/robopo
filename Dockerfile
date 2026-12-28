@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # check=error=true
-FROM oven/bun:1.4.2 AS builder
+FROM oven/bun:1.5.0 AS builder
 WORKDIR /usr/src/app
 # Bind every workspace package.json so the frozen lockfile resolves, but only
 # link @robopo/web: the docs package (Docusaurus) is not part of this image.
