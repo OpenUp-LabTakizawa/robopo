@@ -7,7 +7,7 @@
     "auth.js",
     "biome",
     "bun",
-    "drrizzle",
+    "drizzle",
     "nextjs",
     "react",
     "robosava",
@@ -27,6 +27,7 @@
   "homepage": "https://openup-labtakizawa.github.io/robopo/",
   "scripts": {
     "dev": "next dev",
+    "dev-win": "WATCHPACK_POLLING=true next dev",
     "build": "next build",
     "start": "next start",
     "check": "biome check",

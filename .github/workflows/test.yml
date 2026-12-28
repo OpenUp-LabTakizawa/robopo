@@ -43,7 +43,7 @@ jobs:
           install_args: bun
 
       - name: 📦 Install dependencies
-        run: bun i
+        run: bun i --frozen-lockfile
 
       - name: 🗄️ Setup database
         env:

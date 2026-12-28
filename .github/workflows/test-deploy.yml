@@ -2,13 +2,14 @@ name: 🌐 Test deployment
 
 permissions:
   contents: read
-  pull-requests: write
 
 on:
   pull_request:
     branches: main
     paths:
       - "@robopo/docs/**"
+      - "mise.toml"
+      - ".github/workflows/deploy.yml"
       - "package.json"
       - "bun.lock"
       - ".github/workflows/test-deploy.yml"
