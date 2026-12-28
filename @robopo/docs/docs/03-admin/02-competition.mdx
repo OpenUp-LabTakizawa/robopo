@@ -10,7 +10,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 大会一覧
+## 大会一覧 {/* #competition-list */}
 
 <BaseImage src="/screens/03-admin/competition-list.webp" alt="大会一覧" width={900} />
 
@@ -25,14 +25,14 @@ import { BaseImage } from "@site/src/components/variables"
 | マスク時間 | マスクON時、終了前N分からマスクを開始 |
 | 説明 | 自由記述メモ |
 
-## 検索・絞り込み・並び替え
+## 検索・絞り込み・並び替え {/* #search-filter-sort */}
 
 - **検索ボックス**: 名前・説明で検索
 - **状態フィルタ**: すべて / 開催前 / 開催中 / 終了済 / 未設定 の5択
   - 未設定 = 開催日時／終了日時が未入力の大会
 - **並び替え**: ID / 名前 / 開催日 / 終了日 のいずれかで昇順・降順切替
 
-## 新規作成
+## 新規作成 {/* #create */}
 
 1. **「新規作成」** ボタンを押します。
 2. ダイアログが開くので、以下の項目を入力します。
@@ -69,7 +69,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 編集
+## 編集 {/* #edit */}
 
 1. 一覧で対象の大会を **1つだけ** 選択します（チェックボックス）。
 2. **「編集」** ボタンを押します（1件選択時のみ有効）。
@@ -81,7 +81,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 削除
+## 削除 {/* #delete */}
 
 - チェックボックスで **複数選択** してから **「削除」** ボタンで一括削除
 - 確認ダイアログに削除対象の大会名リストが表示されます
@@ -92,7 +92,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 大会の「状態」について
+## 大会の「状態」について {/* #competition-status */}
 
 ROBOPOは大会の日時設定から自動的に状態を判定します。
 

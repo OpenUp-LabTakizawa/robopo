@@ -36,6 +36,7 @@
     "start": "bun --filter @robopo/web start",
     "docs-dev": "bun --filter @robopo/docs start",
     "docs-build": "bun --filter @robopo/docs build",
+    "docs-test": "bun --filter @robopo/docs test",
     "check": "biome check",
     "fix": "biome check --write",
     "test:unit": "bun --filter @robopo/web test:unit",

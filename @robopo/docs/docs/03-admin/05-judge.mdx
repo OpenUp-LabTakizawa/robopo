@@ -10,7 +10,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 採点者一覧
+## 採点者一覧 {/* #judge-list */}
 
 <BaseImage src="/screens/03-admin/judge-list.webp" alt="採点者一覧" width={900} />
 
@@ -22,13 +22,13 @@ import { BaseImage } from "@site/src/components/variables"
 | ログイン日時 | 最後にログインした日時 |
 | 備考 | 運営用の自由記述メモ |
 
-## 検索・絞り込み・並び替え
+## 検索・絞り込み・並び替え {/* #search-filter-sort */}
 
 - **検索ボックス**: ユーザー名・備考で検索
 - **大会フィルタ**: プルダウンから1つの大会を選ぶと、その大会を担当する採点者だけを表示
 - **並び替え**: ID または ユーザー名 で昇順／降順切替
 
-## 新規作成
+## 新規作成 {/* #create */}
 
 1. **「新規作成」** を押します。
 2. ダイアログで以下を入力します。
@@ -59,7 +59,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 編集
+## 編集 {/* #edit */}
 
 1. 一覧で対象の採点者を **1人だけ** 選択します。
 2. **「編集」** を押します。
@@ -71,7 +71,7 @@ import { BaseImage } from "@site/src/components/variables"
 - **パスワード**: 空欄のままなら変更されません。新しいパスワードを設定したい時だけ入力します
 - **担当大会**: チェックボックスで自由に増減可能
 
-## 削除
+## 削除 {/* #delete */}
 
 - チェックボックスで **複数選択** → **「削除」** で一括削除できます
 - 確認ダイアログで採点者名（ユーザー名）のリストが表示されます
@@ -82,7 +82,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 採点者がログインすると
+## 採点者がログインすると {/* #judge-login */}
 
 採点者アカウントでログインすると、**管理画面は表示されず、採点専用画面だけ** が表示されます。
 

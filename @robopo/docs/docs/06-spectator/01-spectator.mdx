@@ -12,7 +12,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 <BaseImage src="/screens/06-spectator/leaderboard.webp" alt="観戦ページ" width={500} />
 
-## 画面の構成
+## 画面の構成 {/* #screen-overview */}
 
 | 位置 | 内容 |
 | --- | --- |
@@ -23,7 +23,7 @@ import { BaseImage } from "@site/src/components/variables"
 | コース最高記録 | コースごとの最高記録カード |
 | 浮遊コントロール | ROBOPOロゴ（トップへ戻る）+ 接続インジケータ + 大会セレクタ |
 
-## 注目の挑戦（メインパネル）
+## 注目の挑戦（メインパネル） {/* #featured-challenge */}
 
 直近で **コース新記録** または **自己ベスト更新** が出た挑戦をハイライト表示します。
 
@@ -35,7 +35,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 まだハイライト対象がない時は「**ハイライトはまだありません**」と表示されます。
 
-## ランキングの見方
+## ランキングの見方 {/* #rankings */}
 
 上位5名までを大きく表示します。
 
@@ -43,17 +43,17 @@ import { BaseImage } from "@site/src/components/variables"
 - **2位以下**: 標準の枠
 - 各行に **順位・選手名・ゼッケン・挑戦回数・合計得点** が並びます
 
-### 同点の扱い
+### 同点の扱い {/* #ties */}
 
 得点が同じ選手は **同じ順位** が付きます（例: 1位が2人いると次は3位）。
 
-### ランキングに表示される条件
+### ランキングに表示される条件 {/* #ranking-eligibility */}
 
 - **得点が0ptより大きい** 選手のみ表示
 - まだ1回も採点されていない選手や、0点しか取れていない選手は表示されません
 - 初期状態やまだ採点が始まっていない時は「**記録待ち**」と表示されます
 
-## 選手をタップして詳細を見る
+## 選手をタップして詳細を見る {/* #player-details */}
 
 ランキングの選手を **タップ（クリック）** すると、メインパネルがその選手の **「選手フォーカス」** 表示に切り替わります。
 
@@ -64,7 +64,7 @@ import { BaseImage } from "@site/src/components/variables"
 - **コースごとの自己ベストと挑戦回数** の一覧
 - **合計得点 / 合計挑戦回数**
 
-### ほかの選手を探す
+### ほかの選手を探す {/* #find-other-players */}
 
 選手フォーカスの **「他の選手を探す」** ボタンを押すと、検索ダイアログが開きます。
 
@@ -76,7 +76,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 選んだ選手はブラウザに保存されるので、ページを再読み込みしても引き続き表示されます。
 
-## ライブ演出（FX）
+## ライブ演出（FX） {/* #live-effects */}
 
 採点が反映されるたびに、画面上で **演出が流れます**。
 
@@ -89,7 +89,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 ティッカーには直近の挑戦履歴が流れ続けるので、何が起きているか一目で追えます。
 
-## リアルタイム更新
+## リアルタイム更新 {/* #real-time-updates */}
 
 観戦ページは **常時サーバーに接続** され、採点が登録されるたび **すぐに画面が更新** されます（ポーリングではなく、サーバーから即時通知される仕組みです）。
 
@@ -98,7 +98,7 @@ import { BaseImage } from "@site/src/components/variables"
   - 🔴 **赤**: 切断中（電波状況などで再接続を試みています）
 - 通信状況によっては反映に数秒のずれが出ることがあります
 
-## 大会の自動選択
+## 大会の自動選択 {/* #automatic-competition-selection */}
 
 ページを開いたとき、**開催中の大会** が自動選択されます。
 
@@ -106,7 +106,7 @@ import { BaseImage } from "@site/src/components/variables"
 - 開催中が **複数ある場合** は浮遊コントロール内のセレクタで切り替えられます
 - 開催中が **ゼロの場合** は「現在開催中の大会はありません」と表示されます
 
-## 対応端末
+## 対応端末 {/* #supported-devices */}
 
 - 観戦ページは **スマホ画面に最適化** されています（コンパクトレイアウト）
 - PC・タブレットでも閲覧可能です（広めのレイアウトに自動で切り替わります）
@@ -117,6 +117,6 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 選手名マスク機能
+## 選手名マスク機能 {/* #player-name-masking */}
 
 大会終了間際に選手名を自動的に「???」に隠すことができます。詳しくは [マスク機能について](/docs/spectator/mask) を参照してください。

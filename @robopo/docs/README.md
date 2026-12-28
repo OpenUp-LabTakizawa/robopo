@@ -24,6 +24,17 @@ yarn build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+### Link tests
+
+From the repository root, run:
+
+```sh
+bun docs-build
+bun docs-test
+```
+
+The tests validate the generated HTML, including native anchors, the GitHub Pages base URL, and stable English category and heading URLs.
+
 ### Deployment
 
 Using SSH:
