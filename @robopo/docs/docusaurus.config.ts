@@ -21,6 +21,7 @@ const config: Config = {
   projectName: "robopo", // Usually your repo name.
 
   onBrokenLinks: "throw",
+  onBrokenAnchors: "throw",
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -43,7 +44,7 @@ const config: Config = {
 
   markdown: {
     hooks: {
-      onBrokenMarkdownLinks: "warn",
+      onBrokenMarkdownLinks: "throw",
       onBrokenMarkdownImages: "throw",
     },
     mermaid: true,
@@ -170,17 +171,17 @@ const config: Config = {
           title: "ドキュメント",
           items: [
             { label: "はじめに", to: "/docs/" },
-            { label: "使い始める前に", to: "/docs/category/使い始める前に" },
-            { label: "管理者向け", to: "/docs/category/管理者向け" },
-            { label: "採点者向け", to: "/docs/category/採点者向け" },
+            { label: "使い始める前に", to: "/docs/category/getting-started" },
+            { label: "管理者向け", to: "/docs/category/admin" },
+            { label: "採点者向け", to: "/docs/category/scoring" },
           ],
         },
         {
           title: "機能",
           items: [
-            { label: "集計・印刷", to: "/docs/category/集計印刷" },
-            { label: "観戦ページ", to: "/docs/category/観戦ページ" },
-            { label: "技術情報", to: "/docs/category/技術情報" },
+            { label: "集計・印刷", to: "/docs/category/results" },
+            { label: "観戦ページ", to: "/docs/category/spectator" },
+            { label: "技術情報", to: "/docs/category/technical" },
           ],
         },
         {

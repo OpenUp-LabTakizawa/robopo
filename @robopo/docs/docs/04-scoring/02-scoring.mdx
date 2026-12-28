@@ -4,13 +4,13 @@ import { BaseImage } from "@site/src/components/variables"
 
 採点画面の操作を説明します。採点UIはどのコースでも共通で、**コースで定義されたミッションが順に表示される** 仕組みです。
 
-## 画面の見方
+## 画面の見方 {/* #screen-overview */}
 
-### PCの場合
+### PCの場合 {/* #desktop-overview */}
 
 <BaseImage src="/screens/04-scoring/scoring-basic.webp" alt="採点画面（PC）" width={900} />
 
-### スマホの場合
+### スマホの場合 {/* #mobile-overview */}
 
 同じ内容が縦長にレイアウトされ、フィールド図とボタン類が指でタップしやすいサイズに調整されます。
 
@@ -32,7 +32,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 画面上部にはミッション進行を示す **進捗バー** も表示されます。
 
-## ミッション種類
+## ミッション種類 {/* #mission-types */}
 
 コースに登録されているミッション種類に応じて、採点画面に表示される内容が変わります。ROBOPOで扱えるミッションは以下の5種類です。
 
@@ -44,13 +44,13 @@ import { BaseImage } from "@site/src/components/variables"
 | 左回転 | 度 | 指定した角度だけ左に回る |
 | 一時停止 | - | その場で停止（成功/失敗の判定のみ） |
 
-## 採点の流れ
+## 採点の流れ {/* #scoring-flow */}
 
-### PCの場合
+### PCの場合 {/* #desktop-flow */}
 
 <BaseImage src="/movies/02-scoring-flow.webp" alt="採点フロー（PC）" width={800} />
 
-### スマホの場合
+### スマホの場合 {/* #mobile-flow */}
 
 <BaseImage src="/movies/02-scoring-flow-mobile.webp" alt="採点フロー（スマホ）" width={360} />
 
@@ -61,7 +61,7 @@ import { BaseImage } from "@site/src/components/variables"
 5. 最後のミッションを達成すると **🎉 ゴール画面** に切り替わり、**「結果送信」** ボタンが表示されます
 6. **「結果送信」** を押すと結果送信ダイアログが開きます
 
-### 結果送信ダイアログ
+### 結果送信ダイアログ {/* #submit-results */}
 
 ゴール時または失敗時に開くダイアログで、3つの選択肢があります。
 
@@ -71,7 +71,7 @@ import { BaseImage } from "@site/src/components/variables"
 | **再挑戦**（1回目終了時のみ） | 同じ選手でもう一度走行する（2回目）。得点は再挑戦の結果で上書きされる |
 | **採点に戻る** | ダイアログを閉じて採点画面に戻る（戻るボタンで前のミッションに戻せる） |
 
-## 試行回数
+## 試行回数 {/* #attempts */}
 
 1人の選手は **最大2回** まで走行できます。画面上部の **「1回目」「2回目」** バッジが現在の試行回数を示します。
 
@@ -86,7 +86,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 段階評価ミッション
+## 段階評価ミッション {/* #graded-missions */}
 
 コース作成時に **段階評価** を設定したミッションでは、採点画面で複数の得点ボタンが表示されます。
 
@@ -100,7 +100,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## コースアウトのルール
+## コースアウトのルール {/* #course-out-rules */}
 
 コースからロボットが外れた時の得点計算は、コースエディタで設定した **コースアウトルール** に従います。
 
@@ -112,7 +112,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 詳しくは [リトライ・コースアウト](/docs/scoring/retry-courseout) を参照してください。
 
-## 効果音
+## 効果音 {/* #sound-effects */}
 
 採点画面では、操作に合わせて効果音が自動的に鳴ります。
 

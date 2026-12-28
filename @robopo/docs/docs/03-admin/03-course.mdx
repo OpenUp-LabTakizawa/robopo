@@ -10,7 +10,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## コース一覧
+## コース一覧 {/* #course-list */}
 
 <BaseImage src="/screens/03-admin/course-list.webp" alt="コース一覧" width={900} />
 
@@ -23,14 +23,14 @@ import { BaseImage } from "@site/src/components/variables"
 | 作成日時 | 登録日時 |
 | 説明 | 自由記述メモ |
 
-## 検索・絞り込み・並び替え
+## 検索・絞り込み・並び替え {/* #search-filter-sort */}
 
 - **検索ボックス**: コース名・説明で検索
 - **大会フィルタ**: プルダウンから1つの大会を選ぶと、その大会で使われているコースだけを表示
 - **並び替え**: 作成日時 / コース名 / ID / 設定済み で昇順・降順切替
   - 「設定済み優先」「未設定優先」で完成・未完成のコースを区別して並べられます
 
-## アクションボタン
+## アクションボタン {/* #actions */}
 
 一覧の上には4つのボタンがあります。選択状態によってボタンの有効／無効が切り替わります。
 
@@ -50,7 +50,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 新規作成
+## 新規作成 {/* #create */}
 
 1. **「新規作成」** を押します。
 2. ダイアログで以下を入力します。
@@ -66,13 +66,13 @@ import { BaseImage } from "@site/src/components/variables"
    - 選択した大会と紐付けられます
    - 成功後、自動的に **コースエディタ画面** に遷移します
 
-## コースエディタ
+## コースエディタ {/* #course-editor */}
 
 <BaseImage src="/screens/03-admin/course-editor.webp" alt="コースエディタ" width={900} />
 
 コースエディタは大きく2つのパネルで構成されています。
 
-### 左: フィールドエディタ
+### 左: フィールドエディタ {/* #field-editor */}
 
 ロボットが走行する **5×5マスのフィールド** を作成します。
 
@@ -97,11 +97,11 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-### 右: ミッションリスト
+### 右: ミッションリスト {/* #mission-list */}
 
 フィールド上をロボットがどのように走行するか、ミッションの順序と得点を定義します。
 
-#### ヘッダー部分
+#### ヘッダー部分 {/* #mission-list-header */}
 
 | 項目 | 内容 |
 | --- | --- |
@@ -121,7 +121,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-#### ミッション行の編集
+#### ミッション行の編集 {/* #edit-mission */}
 
 - **スタート行** — ロボットの最初の向き（上下左右）を選択
 - **ミッション行** — 上から順に実行される動作。各行で以下を編集
@@ -134,7 +134,7 @@ import { BaseImage } from "@site/src/components/variables"
 - 各ミッション行のあいだにある **＋** ボタンで、好きな位置にミッションを挿入できます
 - フィールドで **ルート** を配置すると、対応するミッション行が自動で追加されます
 
-#### 取り消し機能の使い分け
+#### 取り消し機能の使い分け {/* #undo-controls */}
 
 フィールドエディタとミッションリストの **Undo/Redo は別々** です。
 
@@ -143,7 +143,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 誤操作したら、どちらを編集していたかに応じて対応する Undo ボタンを押してください。
 
-#### コースアウト時のルール
+#### コースアウト時のルール {/* #course-out-rules */}
 
 ミッションリストの下に「**コースアウト時**」の設定があります。走行中にロボットがコースから外れた時の挙動を選びます。
 
@@ -153,7 +153,7 @@ import { BaseImage } from "@site/src/components/variables"
 | 0点 | コースアウト発生でその試行は0点 |
 | 減点 | 獲得済ポイントから指定した点数を差し引く |
 
-## 保存について
+## 保存について {/* #save */}
 
 コースエディタ下部の **保存** ボタンで、編集内容を確定できます。
 
@@ -168,7 +168,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 :::
 
-## 削除
+## 削除 {/* #delete */}
 
 - チェックボックスで **複数選択** して **「削除」** で一括削除
 - **使用中の大会が0でないコースは削除できません**。先に大会側で紐付けを解除してください

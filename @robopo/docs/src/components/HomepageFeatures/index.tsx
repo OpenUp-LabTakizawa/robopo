@@ -1,3 +1,4 @@
+import Link from "@docusaurus/Link"
 import Heading from "@theme/Heading"
 import clsx from "clsx"
 import type { ReactNode } from "react"
@@ -14,19 +15,19 @@ const FeatureList: FeatureItem[] = [
   {
     title: "採点機能",
     src: require("@site/static/screens/04-scoring/scoring-basic.webp").default,
-    url: "/docs/category/採点者向け",
+    url: "/docs/category/scoring",
     description: <>タブレットやスマホで競技の採点をリアルタイムに行えます。</>,
   },
   {
     title: "集計結果表示",
     src: require("@site/static/screens/05-results/summary.webp").default,
-    url: "/docs/category/集計・印刷",
+    url: "/docs/category/results",
     description: <>選手・採点者・コース別に結果を一覧表示、PDF出力できます。</>,
   },
   {
     title: "大会運営",
     src: require("@site/static/screens/03-admin/dashboard.webp").default,
-    url: "/docs/category/管理者向け",
+    url: "/docs/category/admin",
     description: <>大会・コース・選手の登録と運営をまとめて行えます。</>,
   },
 ]
@@ -34,14 +35,14 @@ const FeatureList: FeatureItem[] = [
 function Feature({ title, src, url, description }: FeatureItem) {
   return (
     <div className={clsx("col col--4")}>
-      <a href={url}>
+      <Link to={url}>
         <div className="text--center">
           <img src={src} alt={title} className={styles.featureImg} />
         </div>
         <div className="padding-horiz--md text--center">
           <Heading as="h3">{title}</Heading>
         </div>
-      </a>
+      </Link>
       <p className="padding-horiz--md text--center">{description}</p>
     </div>
   )

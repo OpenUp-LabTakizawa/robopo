@@ -9,6 +9,9 @@ on:
     branches: main
     paths:
       - "@robopo/docs/**"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/test-deploy.yml"
 
 jobs:
   test-deploy:
@@ -29,3 +32,5 @@ jobs:
         run: bun i --frozen-lockfile
       - name: 🌐 Test build website
         run: bun docs-build
+      - name: 🔗 Test generated documentation links
+        run: bun docs-test

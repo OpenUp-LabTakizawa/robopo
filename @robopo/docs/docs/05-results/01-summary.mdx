@@ -12,13 +12,13 @@ import { BaseImage } from "@site/src/components/variables"
 
 <BaseImage src="/screens/05-results/summary.webp" alt="集計結果画面" width={1000} />
 
-## 画面の構成
+## 画面の構成 {/* #screen-overview */}
 
 - **上部**: 大会セレクタ + タブ（選手 / 採点者 / コース）+ **一括印刷** ボタン
 - **下部**: 選択したタブに応じた集計テーブル
 - タブ内にも検索・絞り込み・並び替えツールがあります
 
-## 大会の選択
+## 大会の選択 {/* #select-competition */}
 
 画面上部の **大会セレクタ** で対象大会を切り替えられます。
 
@@ -29,9 +29,9 @@ import { BaseImage } from "@site/src/components/variables"
   2. なければ **終了日時が最も新しい** 終了済の大会
   3. それもなければ「大会を選んでください」表示
 
-## 3つのタブ
+## 3つのタブ {/* #tabs */}
 
-### 選手タブ
+### 選手タブ {/* #players-tab */}
 
 選手ごとの採点成績を表示します。**コース単位** での集計なので、タブ内でさらにコースを切り替えて確認します。
 
@@ -57,7 +57,7 @@ import { BaseImage } from "@site/src/components/variables"
 **検索**: 名前・ふりがな・ゼッケン番号で絞り込み
 **並び替え**: 上記の多くの列で多段ソートが可能（複数キー組み合わせ）
 
-### 採点者タブ
+### 採点者タブ {/* #judges-tab */}
 
 採点者ごとの採点活動を表示します。
 
@@ -71,7 +71,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 **検索**: ユーザー名で絞り込み
 
-### コースタブ
+### コースタブ {/* #courses-tab */}
 
 コースごとの集計を表示します。
 
@@ -85,7 +85,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 コース名をクリックすると、そのコースに挑戦した全選手の詳細が表示されます。
 
-## 多段ソート（並び替え）
+## 多段ソート（並び替え） {/* #multi-column-sort */}
 
 各タブの上部にあるソートツールバーで、**複数のキーを組み合わせた並び替え** ができます。
 
@@ -96,7 +96,7 @@ import { BaseImage } from "@site/src/components/variables"
 
 例: 「完走数（多い順） → 完走経過時間（短い順）」で並べると、完走実績と速さを両立した順位付けが可能。
 
-## 一括印刷
+## 一括印刷 {/* #batch-print */}
 
 画面右上の **「一括印刷」** ボタンから、選択中の大会の **全選手の個人成績シートをPDFで一括出力** できます。詳しくは [PDF出力](/docs/results/print) を参照してください。
 
